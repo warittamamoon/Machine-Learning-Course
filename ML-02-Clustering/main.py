@@ -9,6 +9,11 @@ import pickle
 import pandas as pd
 
 #####
+#pip install pyod
+#pip install pandas
+#####
+
+#####
 # Trial or epoch = eeg segment
 #####
 
@@ -22,3 +27,11 @@ df = pd.read_csv('../ML-02-Clustering/features_raw.csv')
 df.head()
 
 print(df.head())
+
+plt.plot(df['Fp1'])
+
+plt.plot(df['AF3'])
+
+plt.plot(df['F3'])
+
+plt.show()
