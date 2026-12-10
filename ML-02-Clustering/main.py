@@ -82,6 +82,7 @@ for i in range(len(pred)):
     if pred[i] == 1: plt.plot(range(128*i,128*(i+1)), train_dataset[i], color='red')
     else: plt.plot(range(128*i,128*(i+1)), train_dataset[i], color='b')
 
+#########################################################################################
 
 channels = 32
 selected_channels = 32
