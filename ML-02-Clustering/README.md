@@ -1,5 +1,5 @@
 #Dowload Data : https://www.kaggle.com/datasets/jeanmidev/smart-meters-in-london/data
-#insert all file data to /Data/
+#insert all file data to ../Machine-Learning-Course/ML-02-Clustering/Data/
 #============================================#
 #.vscode
 #Data
@@ -14,3 +14,5 @@
 #   |-weather_daily_darksky.csv
 #   |-weather_hourly_darksky.csv
 #============================================#
+
+for now readme is broke let me fix leter
