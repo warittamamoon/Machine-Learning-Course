@@ -1,1 +1,8 @@
-daily_dataset.csv
+#=============================for ML2===========================================#
+# Ignore all large/unused raw datasets in Data/ except household metadata
+ML-02-Clustering/Data/*
+!ML-02-Clustering/Data/informations_households.csv
+
+# Ignore large cleaned intermediate CSV (>100 MB)
+ML-02-Clustering/results/daily_clean.csv
+#===============================================================================#

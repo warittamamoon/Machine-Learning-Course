@@ -19,7 +19,7 @@ df_clean = df_clean[df_clean["energy_count"] == 48]
 print("Clear Trash Data Pass!")
 
 #collect data to in one line#
-user_data = (
+user_features = (
     df_clean.groupby("LCLid")
     .agg(
         active_day = ("day" , "count"),
@@ -32,4 +32,10 @@ user_data = (
 )
 print("consolidated Pass!")
 
-user_data = user_data[user_data[ "active_day" >= 30]]
+user_features = user_features[user_features[ "active_day" ] >= 30].dropna()
+
+user_features["load_factor"] = (
+    user_features["mean_halfhour_Kwh"] / user_features["max_halfhour_Kwh"]
+).clip(0,1)
+print("Load factor pass!")
+
