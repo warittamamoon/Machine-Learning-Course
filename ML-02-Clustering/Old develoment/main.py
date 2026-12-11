@@ -24,7 +24,7 @@ fs = 256.0         # Dtaset eeg sampling rate
 data_portion = 1
 save_model = False
 
-df = pd.read_csv('../ML-02-Clustering/features_raw.csv')
+df = pd.read_csv('../ML-02-Clustering/Old develoment/features_raw.csv')
 df.head()
 
 class EEGDataset2:
@@ -81,6 +81,9 @@ for i in range(len(pred)):
     
     if pred[i] == 1: plt.plot(range(128*i,128*(i+1)), train_dataset[i], color='red')
     else: plt.plot(range(128*i,128*(i+1)), train_dataset[i], color='b')
+
+
+plt.show()
 
 #########################################################################################
 
