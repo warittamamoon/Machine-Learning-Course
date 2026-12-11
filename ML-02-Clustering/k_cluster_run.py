@@ -1,0 +1,1 @@
+step = ["load_data.py","preprocess.py","k_mean.py","evaluation.py","tuen_kmean","plot_result"]

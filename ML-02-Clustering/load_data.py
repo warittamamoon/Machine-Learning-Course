@@ -13,11 +13,11 @@ if __name__ == "__main__":
     for c in cols:
         #set data add Nan in data
         df[c] = pd.to_numeric(df[c], errors="coerce")
-
+    print("Loading...")
     #clear Nan data#
     df_clean = df.dropna(subset = cols )
     df_clean = df_clean[df_clean["energy_count"] == 48]
 
     out_path = os.path.join(OUT_DIR, "daily_clean.csv")
     df_clean.to_csv(out_path, index=False)
-    print("LOAD DATA SUCCESS...")
+    print("CLEAN DATA SUCCESS...")
