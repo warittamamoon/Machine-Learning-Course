@@ -1,0 +1,4 @@
+cluster,avg_daily_Kwh,max_halfhour_Kwh,std_daily_Kwh,avg_intraday_std,load_factor,user_count
+0,6.078,0.526,2.028,0.103,0.25,1748
+1,29.79,2.046,14.953,0.458,0.318,176
+2,13.53,1.134,4.796,0.236,0.257,1016

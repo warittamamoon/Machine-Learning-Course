@@ -5,6 +5,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "Data")
 OUT_DIR = os.path.join(BASE_DIR,"results")
 
+print("LOAD DATA...")
+
 if __name__ == "__main__":
     os.makedirs( OUT_DIR , exist_ok= True )
 

@@ -30,16 +30,18 @@ if __name__ == "__main__":
             max_halfhour_Kwh = ("energy_max","mean"),
             std_daily_Kwh = ("energy_sum" , "std"),
             mean_halfhour_Kwh = ("energy_mean" , "mean"),
-            avg_intraday_std=("energy_std" , "std")
+            avg_intraday_std=("energy_std" , "mean")
         )
         .reset_index()
     )
 
-    user_data = user_data[user_data[ "active_day" ] >= 30].dropna()
+    user_data = user_data[user_data[ "active_day" ] >= 30]
 
     user_data["load_factor"] = (
         user_data["mean_halfhour_Kwh"] / user_data["max_halfhour_Kwh"]
     ).clip(0,1)
+
+    user_data = user_data.dropna(subset=FEATURE_COLS).reset_index(drop=True)
 
     print("LOAD LCLid...")
 
@@ -50,6 +52,6 @@ if __name__ == "__main__":
     df_scaled = pd.DataFrame(X_scaled, columns=FEATURE_COLS)
 
     user_data.to_csv(os.path.join(OUT_DIR, "user_features.csv"), index=False)
-    user_data.to_csv(os.path.join(OUT_DIR,"X_scaled.csv"), index=False)
+    df_scaled.to_csv(os.path.join(OUT_DIR,"X_scaled.csv"), index=False)
 
     print("PREPROCESS SUCCES...")
