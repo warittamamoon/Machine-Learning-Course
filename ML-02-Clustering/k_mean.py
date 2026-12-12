@@ -27,7 +27,8 @@ if __name__ == "__main__" :
   summary["user_count"] = user_data["cluster"].value_counts()
 
   user_data.to_csv(os.path.join(OUT_DIR, "clustered_users.csv"), index=False)
-  summary.to_csv(os.path.join(OUT_DIR, "cluter_summary.csv"))
+  summary.to_csv(os.path.join(OUT_DIR, "cluster_summary.csv"))
 
   print("Cluster Behavior Summary")
   print(summary)
+  print("================================================================")
