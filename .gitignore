@@ -5,4 +5,5 @@ ML-02-Clustering/Data/*
 
 # Ignore large cleaned intermediate CSV (>100 MB)
 ML-02-Clustering/results/daily_clean.csv
+Machine-Learning-Course\ML-02-Clustering\Data\informations_households.csv
 #===============================================================================#

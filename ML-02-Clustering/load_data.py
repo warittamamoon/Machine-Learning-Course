@@ -4,7 +4,7 @@ import pandas as pd
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "Data")
 OUT_DIR = os.path.join(BASE_DIR,"results")
-
+print("================================================================")
 print("LOAD DATA...")
 
 if __name__ == "__main__":
@@ -23,3 +23,4 @@ if __name__ == "__main__":
     out_path = os.path.join(OUT_DIR, "daily_clean.csv")
     df_clean.to_csv(out_path, index=False)
     print("CLEAN DATA SUCCESS...")
+    print("================================================================")

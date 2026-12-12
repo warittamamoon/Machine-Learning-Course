@@ -55,3 +55,4 @@ if __name__ == "__main__":
     df_scaled.to_csv(os.path.join(OUT_DIR,"X_scaled.csv"), index=False)
 
     print("PREPROCESS SUCCES...")
+    print("================================================================")
