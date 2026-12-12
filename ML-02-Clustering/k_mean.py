@@ -4,7 +4,7 @@ from sklearn.cluster import KMeans
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "results")
-k = 3
+k = 3 #number of groph
 
 print("K_MEAN...")
 
@@ -30,5 +30,6 @@ if __name__ == "__main__" :
   summary.to_csv(os.path.join(OUT_DIR, "cluster_summary.csv"))
 
   print("Cluster Behavior Summary")
+  print("=================================================================================================================================================")
   print(summary)
-  print("================================================================")
+  print("=================================================================================================================================================")
