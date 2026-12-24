@@ -20,16 +20,12 @@ def preprocess_data():
 
     df["Year"] = df["time"].dt.year
     df["Month"] = df["time"].dt.month
-    df["DayOfWeek"] = df["time"].dt.dayofweek
-    df["Hour"] = df["time"].dt.hour
-    df["IsWeekend"] = (df["DayOfWeek"] >= 5).astype(int)
-
 
     #drop data that nah over 60% in file (nst , gap , dmin ,horizontalerror)
-    df["rms"] = df["rms"].fillna(df["rms"].median())
-    df["depthError"] = df["depthError"].fillna(df["depthError"].median())
+    df["rms"] = df["rms"].fillna(df["rms"].median()) # null 29.9%
+    df["depthError"] = df["depthError"].fillna(df["depthError"].median()) #null 48.6% mabe i will cut this i will test later
 
-    #Taget
+    #Taget 33.33% high mid low
     df["mag_class"] = pd.qcut(df["mag"], q=3, labels=["Low", "Medium", "High"])
     print("\n--- Class Distribution (Target: mag_class) ---")
     print(df["mag_class"].value_counts().sort_index())
@@ -46,14 +42,12 @@ def preprocess_data():
         "depthError",
         "Year",
         "Month",
-        "DayOfWeek",
-        "Hour",
-        "IsWeekend",
     ]
     Taget_col = "mag_class"
 
     df_final = df[feature_cols + [Taget_col]].copy()
 
+    # make data to 80% and 20%
     train_df , test_df = train_test_split(
        df_final,
        test_size=0.2,
@@ -66,6 +60,8 @@ def preprocess_data():
 
     train_df.to_csv(train_path, index=False)
     test_df.to_csv(test_path, index=False)
+
+    print("PREPROCESS PASS...")
 
     return train_df, test_df
 

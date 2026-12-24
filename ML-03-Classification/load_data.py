@@ -13,7 +13,7 @@ os.makedirs(MODEL_DIR , exist_ok=True)
 
 def load_data():
 
-    print("download to file ur Data : https://www.kaggle.com/datasets/dhrubangtalukdar/200-years-of-global-major-earthquakes-18262026")
+    #print("download to file ur Data : https://www.kaggle.com/datasets/dhrubangtalukdar/200-years-of-global-major-earthquakes-18262026")
     print("START LOAD DATA...")
 
     df = pd.read_csv(DATA_PATH)
@@ -35,6 +35,8 @@ def load_data():
     Summary.to_csv(Summary_path)
 
     print (df["mag"].describe().round(3))
+
+    print("LOAD DATA PASS...")
 
     return df
     
